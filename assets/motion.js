@@ -51,3 +51,14 @@
   lb.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
+
+// ---- 新年の挨拶（2027年1月1日〜3日・日本時間だけ表示） ----
+(function(){
+  var now=Date.now();
+  if(now<Date.parse('2027-01-01T00:00:00+09:00')||now>=Date.parse('2027-01-04T00:00:00+09:00')) return;
+  var hd=document.querySelector('header'); if(!hd) return;
+  var d=document.createElement('div');
+  d.style.cssText='background:#FFF9EC;color:#A3202E;border-bottom:3px double #C9A227;text-align:center;padding:16px 20px;font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.6';
+  d.innerHTML='<span style="display:block;font-size:1.5rem;letter-spacing:.3em;text-indent:.3em">謹賀新年</span><span style="display:block;font-size:.95rem;color:#4A302B;font-weight:600">本年もよろしくお願いいたします。</span>';
+  hd.insertAdjacentElement('afterend',d);
+})();
