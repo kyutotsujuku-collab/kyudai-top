@@ -16,16 +16,16 @@
   els.forEach(function(el){ io.observe(el); });
 })();
 
-// ---- snow (xmas) ----
+// ---- 季節の舞い（正月：梅の花びら＋金箔） ----
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.hero,.page-hero,.post-hero').forEach(function(h){
-    var s=document.createElement('div'); s.className='snow';
-    for (var i=0;i<36;i++){ var f=document.createElement('i');
-      var sz=4+Math.random()*7; f.style.width=f.style.height=sz+'px';
-      f.style.left=Math.random()*100+'%'; f.style.opacity=.4+Math.random()*.6;
-      f.style.animationDuration=(7+Math.random()*9)+'s'; f.style.animationDelay=(-Math.random()*16)+'s';
-      f.style.setProperty('--dx',(Math.random()*80-40)+'px'); s.appendChild(f); }
+    var s=document.createElement('div'); s.className='snow'; s.setAttribute('aria-hidden','true');
+    for (var i=0;i<26;i++){ var f=document.createElement('i'), kin=i%3===0; if(kin) f.className='kin';
+      var sz=kin?3+Math.random()*4:7+Math.random()*7; f.style.width=f.style.height=sz+'px';
+      f.style.left=Math.random()*100+'%'; f.style.opacity=.5+Math.random()*.5;
+      f.style.animationDuration=(9+Math.random()*10)+'s'; f.style.animationDelay=(-Math.random()*19)+'s';
+      f.style.setProperty('--dx',(Math.random()*140-50)+'px'); s.appendChild(f); }
     h.appendChild(s);
   });
 })();
